@@ -1,0 +1,281 @@
+/* ===========================================================
+   admin-shell.css — 羊年迎春 · 后台统一外壳
+   统一顶部导航（板块切换 / Token 状态 / 更换 Token / 退出登录）
+   与登录页、消息条、轻提示样式
+   =========================================================== */
+
+.admin-shell {
+    position: sticky;
+    top: 10px;
+    z-index: 900;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto 18px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid #f2dfd9;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(158, 40, 40, 0.14);
+    font-family: 'Segoe UI', 'Noto Sans SC', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.admin-shell-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+}
+
+.admin-shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #b3231d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.admin-shell-brand .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #d8352b 0%, #a31b16 100%);
+    color: #ffd76e;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(179, 35, 29, 0.28);
+}
+
+.admin-shell-brand em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a6b63;
+    background: #fdf3ef;
+    border: 1px solid #f4e2da;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+
+.admin-shell-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.admin-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: #5a4a45;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-tab i {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.admin-tab:hover {
+    background: #fdeeea;
+    color: #b3231d;
+}
+
+.admin-tab.active,
+.admin-tab[aria-current="page"] {
+    background: linear-gradient(135deg, #d8352b 0%, #a31b16 100%);
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(179, 35, 29, 0.32);
+}
+
+.admin-shell-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.admin-token-chip {
+    font-size: 12px;
+    color: #5a4a45;
+    background: #fdf3ef;
+    border: 1px solid #f3e2da;
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.admin-token-chip .ok {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.admin-token-chip .missing {
+    color: #c62828;
+    font-weight: 600;
+}
+
+.admin-shell-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+    background: #fdeeea;
+    color: #b3231d;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-shell-btn:hover {
+    background: #f9dcd5;
+}
+
+.admin-shell-btn-danger {
+    background: #f6f0ef;
+    color: #8a6b63;
+}
+
+.admin-shell-btn-danger:hover {
+    background: #ece2df;
+    color: #b3231d;
+}
+
+/* 品牌标记：羊年印章式徽章，用于各板块页头的 admin-logo */
+.admin-logo .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #d8352b 0%, #a31b16 100%);
+    color: #ffd76e;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 6px 14px rgba(179, 35, 29, 0.26);
+}
+
+.admin-logo span.brand-name {
+    color: #b3231d;
+    font-weight: 700;
+}
+
+/* 有统一外壳时，让内容与外壳保持相同最大宽度（视觉对齐） */
+body.has-admin-shell > .admin-container,
+body.has-admin-shell > .container {
+    max-width: 1400px;
+}
+
+/* 登录页消息条（退出 / 过期 / 换 Token 提示） */
+.admin-msg-banner {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #fff6ec;
+    color: #8a5a1a;
+    border: 1px solid #ffe2bf;
+    text-align: left;
+}
+
+.admin-msg-banner[data-type="warning"] {
+    background: #fdf0ee;
+    color: #a3231d;
+    border-color: #f7d2cb;
+}
+
+.admin-msg-banner[data-type="success"] {
+    background: #eef8ee;
+    color: #23672a;
+    border-color: #cfe8d0;
+}
+
+/* 轻提示 */
+.admin-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) translateY(0);
+    background: rgba(58, 32, 28, 0.94);
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    z-index: 4000;
+    opacity: 1;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    max-width: 86vw;
+}
+
+.admin-toast-hide {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+}
+
+/* 通用：保证 hidden 属性永远生效 */
+[hidden] {
+    display: none !important;
+}
+
+/* ===========================================================
+   响应式
+   =========================================================== */
+@media (max-width: 900px) {
+    .admin-shell-nav {
+        order: 3;
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-top: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-shell-user {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-shell-inner {
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+    .admin-token-chip {
+        display: none;
+    }
+
+    .admin-shell-btn {
+        padding: 8px 10px;
+        min-width: 40px;
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    .admin-shell-btn span {
+        display: none;
+    }
+}

@@ -6,7 +6,7 @@
     
     <!-- 关键：在页面加载前就设置好基础的Open Graph信息 -->
     <!-- 这样即使JS加载失败，微信爬虫也能获取到基本信息 -->
-    <title>春节马年活动详情</title>
+    <title>2027羊年春节活动详情</title>
     
     <!-- 安全相关meta标签 -->
     <meta name="referrer" content="no-referrer">
@@ -14,9 +14,9 @@
     
     <!-- 关键：静态的Open Graph标签，确保微信爬虫能立即获取 -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="马年迎春">
-    <meta property="og:title" content="春节马年活动详情">
-    <meta property="og:description" content="2026甲午马年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！">
+    <meta property="og:site_name" content="羊年迎春">
+    <meta property="og:title" content="2027羊年春节活动详情">
+    <meta property="og:description" content="2027丁未羊年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！">
     <meta property="og:url" content="">
     <meta property="og:image" content="https://gist.githubusercontent.com/xiao305/46c7b1ebed1b795be23a33c149d6de62/raw/share-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -30,8 +30,8 @@
     
     <!-- 其他分享协议 -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="春节马年活动详情">
-    <meta name="twitter:description" content="2026甲午马年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！">
+    <meta name="twitter:title" content="2027羊年春节活动详情">
+    <meta name="twitter:description" content="2027丁未羊年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！">
     <meta name="twitter:image" content="https://gist.githubusercontent.com/xiao305/46c7b1ebed1b795be23a33c149d6de62/raw/share-image.jpg">
     
     <!-- 图标 -->
@@ -670,6 +670,25 @@
         .js-hidden {
             display: none !important;
         }
+        /* ===== 羊年主题：印章徽章 ===== */
+        .year-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: #ffd76e;
+            color: #a31b16;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 0 0 2px rgba(163, 27, 22, 0.18);
+        }
+
+        .logo span.logo-name {
+            color: #ffffff;
+        }
     </style>
 </head>
 <body>
@@ -685,8 +704,8 @@
     <!-- 关键的静态内容，确保微信爬虫能抓取到 -->
     <!-- 这部分内容不会显示给用户，但微信爬虫能抓取到 -->
     <div style="display: none;">
-        <h1 id="share-title">春节马年活动详情</h1>
-        <p id="share-description">2026甲午马年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！</p>
+        <h1 id="share-title">2027羊年春节活动详情</h1>
+        <p id="share-description">2027丁未羊年各大平台春节活动一站式导航，集五福、抢红包、赢大奖！</p>
         <img id="share-image" src="https://gist.githubusercontent.com/xiao305/46c7b1ebed1b795be23a33c149d6de62/raw/share-image.jpg" alt="春节活动分享图">
     </div>
 
@@ -1107,7 +1126,7 @@
             setPageTitle(activityData.activityTitle);
             
             // 立即更新微信分享信息 - 这是关键步骤
-            const shareDescription = activityData.activityDesc || '2026甲午马年春节活动，快来参与赢取大奖！';
+            const shareDescription = activityData.activityDesc || '2027丁未羊年春节活动，快来参与赢取大奖！';
             updateWechatShareInfo(
                 activityData.activityTitle, 
                 shareDescription,
@@ -1127,8 +1146,8 @@
                 <header>
                     <div class="container logo-container">
                         <a href="index.html" class="logo">
-                            <i class="fas fa-horse-head"></i>
-                            <span>马年迎春</span>
+                            <span class="year-mark">羊</span>
+                            <span class="logo-name">羊年迎春</span>
                             <i class="fas fa-gifts"></i>
                         </a>
                         <div class="activity-header">
@@ -1165,7 +1184,7 @@
                 
                 <footer>
                     <div class="container">
-                        <p>© 2026 春节马年活动导航 版权所有</p>
+                        <p>© 2027 羊年春节活动导航 版权所有</p>
                         <p>本页面仅为活动信息汇总导航，所有活动解释权归各平台官方所有</p>
                         <div class="footer-links">
                             <a href="index.html">返回首页</a>
@@ -1267,8 +1286,8 @@
                 <header>
                     <div class="container logo-container">
                         <a href="index.html" class="logo">
-                            <i class="fas fa-horse-head"></i>
-                            <span>马年迎春</span>
+                            <span class="year-mark">羊</span>
+                            <span class="logo-name">羊年迎春</span>
                             <i class="fas fa-gifts"></i>
                         </a>
                     </div>

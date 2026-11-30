@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>活动管理 | 春节马年活动后台</title>
+    <title>活动管理 | 羊年迎春活动后台</title>
     <!-- 图标 -->
     <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon/favicon-96x96.png">
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
     <!-- 字体图标 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 后台统一外壳 -->
+    <link rel="stylesheet" href="assets/css/admin-shell.css">
+    <script src="assets/js/admin-core.js"></script>
     <!-- 后台公共样式 -->
     <style>
         * {
@@ -555,20 +558,20 @@
         }
     </style>
 </head>
-<body>
+<body class="admin-body" data-admin-module="activities">
     <div class="admin-container">
         <div class="admin-header">
-            <a href="index.html" class="nav-back">
-                <i class="fas fa-arrow-left"></i> 返回登录
+            <a href="../index.html" target="_blank" rel="noopener" class="nav-back">
+                <i class="fas fa-arrow-left"></i> 查看前台
             </a>
             <a href="../index.html" class="admin-logo">
-                <i class="fas fa-horse-head"></i>
-                <span>马年迎春</span>
+                <span class="brand-mark">羊</span>
+                <span class="brand-name">羊年迎春</span>
                 <i class="fas fa-gifts"></i>
             </a>
             <div class="header-title">
                 <h1><i class="fas fa-fire-alt"></i> 活动管理</h1>
-                <p>管理各大平台春节活动</p>
+                <p>管理各大平台羊年春节活动</p>
             </div>
         </div>
         
@@ -638,7 +641,7 @@
                     
                     <div class="form-group">
                         <label for="activityTitle"><i class="fas fa-heading"></i> 活动标题 *</label>
-                        <input type="text" id="activityTitle" class="form-control" required placeholder="例如: 集五福·马上有福">
+                        <input type="text" id="activityTitle" class="form-control" required placeholder="例如: 集五福·羊羊得福">
                     </div>
                     
                     <div class="form-group">
@@ -997,22 +1000,22 @@
         // 获取默认数据
         function getDefaultData() {
             return {
-                siteTitle: "马年迎春",
-                siteSubtitle: "2026甲午马年 · 各大平台春节活动一站式导航",
-                yearBadge: "2026 春节活动专区",
+                siteTitle: "羊年迎春",
+                siteSubtitle: "2027丁未羊年 · 各大平台春节活动一站式导航",
+                yearBadge: "2027 春节活动专区",
                 announcement: {
                     title: "重要提示",
-                    content: "本页面汇总了2026年马年春节各大主流平台的官方活动，所有链接均为官方活动页面，请放心访问。为确保活动参与顺利，建议及时保存活动链接并关注我们的微信群获取最新信息。"
+                    content: "本页面汇总了2027年丁未羊年春节各大主流平台的官方活动，所有链接均为官方活动页面，请放心访问。为确保活动参与顺利，建议及时保存活动链接并关注我们的微信群获取最新信息。"
                 },
                 qrCodeUrl: "",
-                wechatNote: "提示：如二维码失效，请添加客服微信号：chunjie2026 备注'马年活动'邀请入群",
+                wechatNote: "提示：如二维码失效，请添加客服微信号：chunjie2027 备注'羊年活动'邀请入群",
                 activities: [
                     {
                         id: "alipay",
                         platform: "支付宝",
                         icon: "fab fa-alipay",
-                        activityTitle: "集五福·马上有福",
-                        activityDesc: "2026年支付宝集五福活动全新升级，除了传统的AR扫福，新增马年专属福卡，最高可得666元红包。",
+                        activityTitle: "集五福·羊羊得福",
+                        activityDesc: "2027年支付宝集五福活动全新升级，除了传统的AR扫福，新增羊年专属福卡，最高可得666元红包。",
                         officialUrl: "https://alipay.com/activity",
                         enabled: true,
                         order: 0
@@ -1021,8 +1024,8 @@
                         id: "wechat",
                         platform: "微信",
                         icon: "fab fa-weixin",
-                        activityTitle: "马上有红包·视频号春节直播",
-                        activityDesc: "微信视频号春节特别直播，红包封面免费领，直播期间红包雨不停，还可参与马年限定表情包活动。",
+                        activityTitle: "羊年红包·视频号春节直播",
+                        activityDesc: "微信视频号春节特别直播，红包封面免费领，直播期间红包雨不停，还可参与羊年限定表情包活动。",
                         officialUrl: "https://weixin.qq.com/activity",
                         enabled: true,
                         order: 1
@@ -1031,8 +1034,8 @@
                         id: "taobao",
                         platform: "淘宝",
                         icon: "fas fa-shopping-cart",
-                        activityTitle: "年货节·马上过年",
-                        activityDesc: "淘宝年货节马年特别版，百亿补贴再加码，除夕前每晚8点抢红包，还有马年限定商品专享优惠。",
+                        activityTitle: "年货节·羊年大集",
+                        activityDesc: "淘宝年货节羊年特别版，百亿补贴再加码，除夕前每晚8点抢红包，还有羊年限定商品专享优惠。",
                         officialUrl: "https://taobao.com/activity",
                         enabled: true,
                         order: 2
@@ -1041,19 +1044,19 @@
                         id: "douyin",
                         platform: "抖音",
                         icon: "fab fa-tiktok",
-                        activityTitle: "新春放映厅·马上有戏",
-                        activityDesc: "抖音春节放映厅活动，看视频抽红包，集卡分5亿，还有马年特效道具和拜年模板免费使用。",
+                        activityTitle: "新春放映厅·羊年有戏",
+                        activityDesc: "抖音春节放映厅活动，看视频抽红包，集卡分5亿，还有羊年特效道具和拜年模板免费使用。",
                         officialUrl: "#抖音春节放映厅#",
                         enabled: true,
                         order: 3
                     }
                 ],
                 activityTimeline: [
-                    { date: "1月20日", event: "支付宝集五福活动开始" },
-                    { date: "1月25日", event: "抖音春节放映厅上线" },
-                    { date: "1月28日", event: "微信红包封面免费领取开始" },
-                    { date: "2月1日", event: "淘宝年货节高潮期" },
-                    { date: "2月4日", event: "除夕夜各大平台红包雨" }
+                    { date: "1月26日", event: "支付宝集五福活动开始（示例）" },
+                    { date: "1月30日", event: "抖音春节放映厅上线（示例）" },
+                    { date: "2月1日", event: "微信红包封面免费领取开始（示例）" },
+                    { date: "2月3日", event: "淘宝年货节高潮期（示例）" },
+                    { date: "2月6日", event: "除夕 · 各大平台红包雨" }
                 ]
             };
         }
@@ -1384,7 +1387,7 @@
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        description: '春节马年活动配置',
+                        description: '羊年春节活动配置',
                         files: {
                             'manian-index.json': {
                                 content: JSON.stringify(data, null, 2)
@@ -1420,7 +1423,7 @@
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        description: '春节马年活动配置',
+                        description: '羊年春节活动配置',
                         public: true,
                         files: {
                             'manian-index.json': {

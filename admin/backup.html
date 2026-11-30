@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>数据备份 | 羊年迎春活动后台</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon/favicon-96x96.png">
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 后台统一外壳 -->
+    <link rel="stylesheet" href="assets/css/admin-shell.css">
+    <script src="assets/js/admin-core.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans SC', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdf5f2;
+            color: #3a2a26;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px 26px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(163, 27, 22, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-back {
+            color: #b3231d;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .admin-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #b3231d;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title h1 {
+            color: #3a2a26;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title p {
+            color: #8a6b63;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px 26px;
+            box-shadow: 0 4px 14px rgba(163, 27, 22, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: #3a2a26;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .panel h2 i {
+            color: #d8352b;
+        }
+
+        .panel p.hint {
+            color: #8a6b63;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .stat {
+            background: #fffaf7;
+            border: 1px solid #f8e7e0;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .stat .label {
+            font-size: 12px;
+            color: #8a6b63;
+            margin-bottom: 6px;
+        }
+
+        .stat .value {
+            font-size: 17px;
+            font-weight: 700;
+            color: #3a2a26;
+            word-break: break-all;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            font-family: inherit;
+            text-decoration: none;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d8352b 0%, #a31b16 100%);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: #fdeeea;
+            color: #b3231d;
+        }
+
+        .btn-secondary:hover {
+            background: #f9dcd5;
+        }
+
+        .admin-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        pre.json-view {
+            margin-top: 16px;
+            max-height: 320px;
+            overflow: auto;
+            background: #2b1e1b;
+            color: #ffd7c7;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            font-family: Consolas, 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .status {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            background: #fff6ec;
+            color: #8a5a1a;
+            border: 1px solid #ffe2bf;
+        }
+
+        .status.error {
+            background: #fdecec;
+            color: #b3231d;
+            border-color: #f5c6c6;
+        }
+
+        .status.ok {
+            background: #eef8ee;
+            color: #23672a;
+            border-color: #cfe8d0;
+        }
+    </style>
+</head>
+<body class="admin-body" data-admin-module="backup">
+    <div class="admin-container">
+        <div class="admin-header">
+            <a href="../index.html" target="_blank" rel="noopener" class="nav-back">
+                <i class="fas fa-eye"></i> 查看前台
+            </a>
+            <a href="../index.html" target="_blank" rel="noopener" class="admin-logo">
+                <span class="brand-mark">羊</span>
+                <span class="brand-name">羊年迎春</span>
+            </a>
+            <div class="header-title">
+                <h1><i class="fas fa-download"></i> 数据备份</h1>
+                <p>导出 Gist 中的站点配置，留一份可回退的存档</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2><i class="fas fa-database"></i> 当前站点数据</h2>
+            <p class="hint">数据实时读取自 Gist，与前台展示完全一致。导出的 JSON 可长期保存，需要回退时把内容交回后台「活动管理 / 网站配置」保存即可。</p>
+            <div class="status" id="dataStatus">正在读取 Gist 数据…</div>
+            <div class="stat-row">
+                <div class="stat">
+                    <div class="label">站点标题</div>
+                    <div class="value" id="statTitle">--</div>
+                </div>
+                <div class="stat">
+                    <div class="label">活动总数 / 启用</div>
+                    <div class="value" id="statActivities">--</div>
+                </div>
+                <div class="stat">
+                    <div class="label">时间线节点</div>
+                    <div class="value" id="statTimeline">--</div>
+                </div>
+                <div class="stat">
+                    <div class="label">最后更新</div>
+                    <div class="value" id="statUpdated">--</div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="admin-btn btn-primary" id="downloadBtn" onclick="downloadJson()">
+                    <i class="fas fa-file-download"></i> 下载 JSON 备份
+                </button>
+                <button class="admin-btn btn-secondary" id="copyBtn" onclick="copyJson()">
+                    <i class="fas fa-copy"></i> 复制到剪贴板
+                </button>
+                <button class="admin-btn btn-secondary" onclick="loadData()">
+                    <i class="fas fa-sync-alt"></i> 重新读取
+                </button>
+            </div>
+            <pre class="json-view" id="jsonView">--</pre>
+        </div>
+
+        <div class="panel">
+            <h2><i class="fas fa-link"></i> 数据源</h2>
+            <p class="hint">站点数据存放在 GitHub Gist，前台通过 raw 链接读取；后台保存时会 PATCH 回同一个 Gist。</p>
+            <div class="btn-row">
+                <a class="admin-btn btn-secondary" id="gistLink" href="#" target="_blank" rel="noopener">
+                    <i class="fas fa-external-link-alt"></i> 打开 Gist 页面
+                </a>
+                <a class="admin-btn btn-secondary" id="rawLink" href="#" target="_blank" rel="noopener">
+                    <i class="fas fa-code"></i> 查看 raw JSON
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG_GIST_ID = '46c7b1ebed1b795be23a33c149d6de62';
+        const RAW_URL = `https://gist.githubusercontent.com/xiao305/${CONFIG_GIST_ID}/raw/manian-index.json`;
+        let rawText = '';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('gistLink').href = `https://gist.github.com/xiao305/${CONFIG_GIST_ID}`;
+            document.getElementById('rawLink').href = RAW_URL;
+            loadData();
+        });
+
+        async function loadData() {
+            const status = document.getElementById('dataStatus');
+            status.className = 'status';
+            status.textContent = '正在读取 Gist 数据…';
+            try {
+                const response = await fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                rawText = await response.text();
+                const data = JSON.parse(rawText);
+
+                document.getElementById('statTitle').textContent = data.siteTitle || '（未设置）';
+                const activities = data.activities || [];
+                document.getElementById('statActivities').textContent =
+                    activities.length + ' / ' + activities.filter(a => a.enabled !== false).length;
+                document.getElementById('statTimeline').textContent = (data.activityTimeline || []).length + ' 个';
+                document.getElementById('statUpdated').textContent = data.lastUpdated
+                    ? new Date(data.lastUpdated).toLocaleString('zh-CN')
+                    : '未知';
+                document.getElementById('jsonView').textContent = JSON.stringify(data, null, 2);
+
+                status.className = 'status ok';
+                status.textContent = '读取成功，可以导出备份。';
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = '读取失败：' + error.message + '（请检查网络或 Gist 是否可访问）';
+            }
+        }
+
+        function downloadJson() {
+            if (!rawText) { AdminCore.toast('还没有读到数据，先点“重新读取”', 'error'); return; }
+            const stamp = new Date().toISOString().slice(0, 10);
+            const blob = new Blob([rawText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `manian-index-backup-${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            AdminCore.toast('已导出备份文件');
+        }
+
+        async function copyJson() {
+            if (!rawText) { AdminCore.toast('还没有读到数据，先点“重新读取”', 'error'); return; }
+            try {
+                await navigator.clipboard.writeText(rawText);
+                AdminCore.toast('JSON 已复制到剪贴板');
+            } catch (e) {
+                AdminCore.toast('复制失败，请手动全选复制', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

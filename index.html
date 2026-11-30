@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>2026马年春节 - 各大平台活动汇总导航</title>
+    <title>2027羊年春节 - 各大平台活动汇总导航</title>
     <!-- 安全相关meta标签 -->
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
@@ -25,10 +25,10 @@
         
         body {
             font-family: 'Noto Sans SC', sans-serif;
-            background-color: #fef4f4;
+            background-color: #fff6f0;
             color: #333;
             line-height: 1.6;
-            background-image: linear-gradient(135deg, #fff8f8 0%, #fff 100%);
+            background-image: linear-gradient(135deg, #fff8f2 0%, #fff 100%);
             min-height: 100vh;
         }
         
@@ -58,7 +58,7 @@
             left: 0;
             right: 0;
             height: 100%;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="5" y="20" font-size="14" fill="rgba(255,255,255,0.05)" transform="rotate(30)">福</text></svg>');
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="5" y="20" font-size="14" fill="rgba(255,255,255,0.05)" transform="rotate(30)">羊</text></svg>');
             background-repeat: repeat;
             z-index: 0;
         }
@@ -389,6 +389,83 @@
         .timeline-event {
             flex: 1;
         }
+        /* ===== 羊年主题统一微调 ===== */
+        .platform-card {
+            border: 1px solid #fbe3d9;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(163, 27, 22, 0.07);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(163, 27, 22, 0.16);
+        }
+
+        .platform-header {
+            background: linear-gradient(to right, #d8352b, #a31b16);
+        }
+
+        .section-title {
+            color: #a31b16;
+            border-bottom: 2px solid #f0b429;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #d8352b, #b3231d);
+            border-radius: 8px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #a31b16, #8e1b1b);
+            box-shadow: 0 6px 14px rgba(163, 27, 22, 0.24);
+        }
+
+        .timeline-date {
+            background-color: #a31b16;
+            border-radius: 6px;
+        }
+
+        .announcement {
+            background-color: #fffaf0;
+            border-left: 4px solid #f0b429;
+        }
+
+        .year-badge {
+            background: linear-gradient(135deg, #ffd76e, #f0b429);
+            color: #8e1b1b;
+        }
+
+        .wechat-group {
+            border: 2px dashed #e8b4a6;
+            background: linear-gradient(135deg, #fffdf9 0%, #fff 100%);
+        }
+
+        .year-mark {
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .year-mark {
+                width: 44px;
+                height: 44px;
+                font-size: 24px;
+                border-radius: 13px;
+            }
+        }
+        .year-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: #ffd76e;
+            color: #a31b16;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 0 0 2px rgba(163, 27, 22, 0.18);
+        }
     </style>
 </head>
 <body>
@@ -455,7 +532,7 @@
                 <header>
                     <div class="container logo-container">
                         <div class="logo">
-                            <i class="fas fa-horse-head"></i>
+                            <span class="year-mark">羊</span>
                             <span>${pageData.siteTitle}</span>
                             <i class="fas fa-gifts"></i>
                         </div>
@@ -525,7 +602,7 @@
                 
                 <footer>
                     <div class="container">
-                        <p>© 2026 春节马年活动导航 版权所有</p>
+                        <p>© 2027 羊年春节活动导航 版权所有</p>
                         <p>本页面仅为活动信息汇总导航，所有活动解释权归各平台官方所有</p>
                         <div class="footer-links">
                             <a href="admin/index.html" target="_blank">后台管理</a>

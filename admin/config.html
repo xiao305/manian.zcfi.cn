@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>网站配置 | 春节马年活动后台</title>
+    <title>网站配置 | 羊年迎春活动后台</title>
     <!-- 图标 -->
     <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="../favicon/favicon-96x96.png">
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
     <!-- 字体图标 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 后台统一外壳 -->
+    <link rel="stylesheet" href="assets/css/admin-shell.css">
+    <script src="assets/js/admin-core.js"></script>
     <!-- 样式 -->
     <style>
         * {
@@ -558,17 +561,26 @@
                 padding: 10px;
             }
         }
+        /* 羊年模板按钮 */
+        .btn-sheep {
+            background: linear-gradient(135deg, #ffd76e 0%, #f0b429 100%);
+            color: #7a4a00;
+        }
+
+        .btn-sheep:hover {
+            filter: brightness(1.04);
+        }
     </style>
 </head>
-<body>
+<body class="admin-body" data-admin-module="config">
     <div class="admin-container">
         <div class="admin-header">
-            <a href="index.html" class="nav-back">
-                <i class="fas fa-arrow-left"></i> 返回登录
+            <a href="../index.html" target="_blank" rel="noopener" class="nav-back">
+                <i class="fas fa-arrow-left"></i> 查看前台
             </a>
             <a href="../index.html" class="admin-logo">
-                <i class="fas fa-horse-head"></i>
-                <span>马年迎春</span>
+                <span class="brand-mark">羊</span>
+                <span class="brand-name">羊年迎春</span>
                 <i class="fas fa-gifts"></i>
             </a>
             <div class="header-title">
@@ -617,17 +629,17 @@
                     
                     <div class="form-group">
                         <label for="siteTitle"><i class="fas fa-heading"></i> 网站标题</label>
-                        <input type="text" id="siteTitle" class="form-control" placeholder="例如：马年迎春">
+                        <input type="text" id="siteTitle" class="form-control" placeholder="例如：羊年迎春">
                     </div>
                     
                     <div class="form-group">
                         <label for="siteSubtitle"><i class="fas fa-align-left"></i> 网站副标题</label>
-                        <input type="text" id="siteSubtitle" class="form-control" placeholder="例如：2026甲午马年 · 各大平台春节活动一站式导航">
+                        <input type="text" id="siteSubtitle" class="form-control" placeholder="例如：2027丁未羊年 · 各大平台春节活动一站式导航">
                     </div>
                     
                     <div class="form-group">
                         <label for="yearBadge"><i class="fas fa-certificate"></i> 年份徽章</label>
-                        <input type="text" id="yearBadge" class="form-control" placeholder="例如：2026 春节活动专区">
+                        <input type="text" id="yearBadge" class="form-control" placeholder="例如：2027 春节活动专区">
                     </div>
                     
                     <div class="section-actions">
@@ -636,6 +648,9 @@
                         </button>
                         <button class="admin-btn btn-secondary" onclick="loadConfig()">
                             <i class="fas fa-sync-alt"></i> 重新加载
+                        </button>
+                        <button class="admin-btn btn-sheep" onclick="applySheepTemplate()">
+                            <i class="fas fa-magic"></i> 载入羊年主题文案
                         </button>
                     </div>
                 </div>
@@ -675,7 +690,7 @@
                     
                     <div class="form-group">
                         <label for="wechatNote"><i class="fas fa-comment-alt"></i> 微信群提示信息</label>
-                        <textarea id="wechatNote" class="form-control" placeholder="提示：如二维码失效，请添加客服微信号：chunjie2026 备注'马年活动'邀请入群"></textarea>
+                        <textarea id="wechatNote" class="form-control" placeholder="提示：如二维码失效，请添加客服微信号：chunjie2027 备注'羊年活动'邀请入群"></textarea>
                     </div>
                     
                     <div class="qrcode-preview">
@@ -893,6 +908,25 @@
             }
         }
         
+        // 一键载入羊年主题文案模板（只填表单，确认后点“保存网站信息”写入 Gist）
+        function applySheepTemplate() {
+            const template = {
+                siteTitle: '羊年迎春',
+                siteSubtitle: '2027丁未羊年 · 各大平台春节活动一站式导航',
+                yearBadge: '2027 春节活动专区',
+                wechatNote: '提示：如二维码失效，请添加客服微信号：chunjie2027 备注羊年活动邀请入群',
+                announcementTitle: '重要提示',
+                announcementContent: '本页面汇总了2027年丁未羊年春节各大主流平台的官方活动，所有链接均为官方活动页面，请放心访问。为确保活动参与顺利，建议及时保存活动链接并关注我们的微信群获取最新信息。'
+            };
+            document.getElementById('siteTitle').value = template.siteTitle;
+            document.getElementById('siteSubtitle').value = template.siteSubtitle;
+            document.getElementById('yearBadge').value = template.yearBadge;
+            document.getElementById('wechatNote').value = template.wechatNote;
+            document.getElementById('announcementTitle').value = template.announcementTitle;
+            document.getElementById('announcementContent').value = template.announcementContent;
+            showMessage('已载入模板', '羊年主题文案已填入表单，请点击保存网站信息写入 Gist 后前台即生效。', false);
+        }
+
         // 填充表单
         function populateForms() {
             if (!configData) return;
@@ -1159,7 +1193,7 @@
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        description: '春节马年活动配置',
+                        description: '羊年春节活动配置',
                         files: {
                             'manian-index.json': {
                                 content: JSON.stringify(configData, null, 2)
